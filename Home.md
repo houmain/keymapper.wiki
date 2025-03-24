@@ -128,3 +128,21 @@ AutoShift   = Virtual51
   AutoShifted{Any}                  >> AutoShifted Any ^
   AutoShifted                       >> AutoShifted
 ```
+
+### Vim-style arrows
+
+Use `HJKL` as arrow keys while holding `E`. 
+
+```ini
+VimMode    = Virtual52
+VimKey     = E
+
+[default]
+  VimKey{200ms} >> VimMode ^ VimMode
+
+[modifier = "VimMode"]
+  H >> ArrowLeft
+  J >> ArrowDown
+  K >> ArrowUp
+  L >> ArrowRight
+```
