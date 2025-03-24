@@ -89,7 +89,7 @@ format_date = $(date +"$0")
 
 ### CapsWord
 
-Press both shift keys to temporarily type in SCREAMING_SNAKE_CASE. Inspired by [QMK's CapsWord](https://docs.qmk.fm/#/feature_caps_word).
+Press both shift keys to temporarily type in SCREAMING_SNAKE_CASE. Inspired by QMK's [CapsWord](https://docs.qmk.fm/#/feature_caps_word) feature.
 
 ```ini
 # See "Key group aliases" for definition of Alpha and Digit
@@ -104,4 +104,27 @@ CapsWord = Virtual50
   Minus                    >> Shift{Minus} # '_'
   CapsWordKey              >> CapsWordKey
   Any                      >> CapsWord Any ^
+```
+
+### AutoShift
+
+Type shifted characters by holding the key down. Inspired by QMK's [AutoShift](https://docs.qmk.fm/#/feature_auto_shift) feature.
+
+**Tip:** Adjust timings to be as short as possible without accidentally triggering autoshifting when typing.
+
+```ini
+Digit       = 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9
+AutoShifted = Backquote | BracketLeft | BracketRight | Comma | Equal | Minus | Period | Semicolon | Slash | Quote
+AutoShift   = Virtual51
+
+[default]
+  # AutoShift toggle
+  Control{Shift{Tab}}               >> !CapsLock AutoShift ^
+
+[modifier = "!Meta !AltGr !Control AutoShift"]
+  Shift{AutoShifted}                >> (Shift AutoShifted)
+  Digit{140ms} !Digit               >> (Shift Digit)
+  AutoShifted{120ms} !AutoShifted   >> (Shift AutoShifted)
+  AutoShifted{Any}                  >> AutoShifted Any ^
+  AutoShifted                       >> AutoShifted
 ```
