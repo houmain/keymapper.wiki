@@ -131,7 +131,7 @@ AutoShift   = Virtual51
 
 ### Vim-style arrows
 
-Use `HJKL` as arrow keys while holding `E`. 
+#### Non-modal `HJKL` as arrow keys while holding `E`
 
 ```ini
 VimMode    = Virtual52
@@ -145,4 +145,36 @@ VimKey     = E
   J >> ArrowDown
   K >> ArrowUp
   L >> ArrowRight
+```
+
+#### Vim motions (modal)
+
+Hold `V` down to enable, press `V` or `Escape` to disable.
+
+```ini
+VimMode    = Virtual52
+VimKey     = V
+
+[default]
+  VimKey{200ms} >> VimMode ^
+
+[modifier = "VimMode"]
+  H      >> ArrowLeft
+  J      >> ArrowDown
+  K      >> ArrowUp
+  L      >> ArrowRight
+  'gg'   >> Control{Home}
+  G      >> !Shift Control{End}
+  0      >> Home
+  '^'    >> Home
+  '$'    >> End
+
+  # Helix (https://helix-editor.com/) variants
+  'gh'   >> Home
+  'gl'   >> End
+  'ge'   >> Control{End}
+
+  # Exit VimMode
+  VimKey >> VimMode
+  Escape >> VimMode
 ```
