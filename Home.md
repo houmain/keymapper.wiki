@@ -33,6 +33,25 @@ FakeShift{Any !Any} >> Shift{Any}
 (FakeControl FakeShift){Any !Any} >> (Control Shift){Any}
 ```
 
+### Key group aliases
+
+```ini
+Alpha         = A | B | C | D | E | F | G | H | I | J | K | L | M | N | O | P | Q | R | S | T | U | V | W | X | Y | Z
+Digit         = 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9
+Symbol        = Backquote | BracketLeft | BracketRight | Comma | Equal | Minus | Period | Semicolon | Slash | Quote
+Character     = Alpha | Digit | Symbol
+Whitespace    = Space | Tab | Enter
+
+NumpadDigit   = Numpad0 | Numpad1 | Numpad2 | Numpad3 | Numpad4 | Numpad5 | Numpad6 | Numpad7 | Numpad8 | Numpad9
+NumpadSymbol  = NumpadDivide | NumpadMultiply | NumpadSubtract | NumpadAdd | NumpadEnter | NumpadDecimal
+
+ArrowKey      = ArrowUp | ArrowDown | ArrowLeft | ArrowRight
+NavigationKey = ArrowKey | Home | End | PageUp | PageDown
+FunctionKey   = F1 | F2 | F3 | F4 | F5 | F6 | F7 | F8 | F9 | F10 | F11 | F12
+
+MouseButton   = ButtonLeft | ButtonRight | ButtonMiddle | ButtonBack | ButtonForward
+```
+
 ### Text expansion
 
 Replace typed shorthand with a longer text or output from a shell command.
@@ -69,9 +88,7 @@ format_date = $(date +"$0")
 Press both shift keys to temporarily type in SCREAMING_SNAKE_CASE. Inspired by [QMK's CapsWord](https://docs.qmk.fm/#/feature_caps_word).
 
 ```ini
-Alpha = A | B | C | D | E | F | G | H | I | J | K | L | M | N | O | P | Q | R | S | T | U | V | W | X | Y | Z
-Digit = 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9
-
+# See "Key group aliases" for definition of Alpha and Digit
 CapsWordKey = Alpha | Digit | Minus | Backspace
 CapsWord = Virtual50
 
