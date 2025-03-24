@@ -119,7 +119,7 @@ AutoShift   = Virtual51
 
 [default]
   # AutoShift toggle
-  Control{Shift{Tab}}               >> !CapsLock AutoShift ^
+  Control{Shift{Tab}}               >> AutoShift ^
 
 [modifier = "!Meta !Alt !Control AutoShift"]
   Shift{AutoShifted}                >> (Shift AutoShifted)
