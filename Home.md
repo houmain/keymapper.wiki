@@ -67,6 +67,10 @@ type = $(keymapperctl --type "$0")
 format_date = $(date +"$0")
 
 [default]
+  # Email addresses
+  trigger[":gm",   type["firstname.lastname@gmail.com"]]
+  trigger[":wm",   type["firstname.lastname@company.com"]]
+
   # Timestamps
   trigger[":time", type[format_date["%H:%M:%S"]]]
   trigger[":dts",  type[format_date["%Y-%m-%d-%H-%M"]]]
