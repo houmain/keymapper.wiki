@@ -131,7 +131,7 @@ AutoShift   = Virtual51
 
 ### Vim-style arrows
 
-#### Non-modal `HJKL` as arrow keys while holding `E`
+#### Non-modal `HJKL` as arrow keys while holding `E`.
 
 ```ini
 VimMode    = Virtual52
@@ -164,7 +164,7 @@ VimKey     = V
   K      >> ArrowUp
   L      >> ArrowRight
   'gg'   >> Control{Home}
-  G      >> !Shift Control{End}
+  'G'    >> Control{End}
   0      >> Home
   '^'    >> Home
   '$'    >> End
