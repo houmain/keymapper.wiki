@@ -63,3 +63,24 @@ format_date = $(date +"$0")
   trigger["#bash", type['#!/usr/bin/env bash\n\n']]
   trigger["#zsh", type['#!/usr/bin/env zsh\n\n']]
 ```
+
+### CapsWord
+
+Press both shift keys to temporarily type in SCREAMING_SNAKE_CASE. Inspired by [QMK's CapsWord](https://docs.qmk.fm/#/feature_caps_word).
+
+```ini
+Alpha = A | B | C | D | E | F | G | H | I | J | K | L | M | N | O | P | Q | R | S | T | U | V | W | X | Y | Z
+Digit = 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9
+
+CapsWordKey = Alpha | Digit | Minus | Backspace
+CapsWord = Virtual50
+
+[default]
+  ? (ShiftLeft ShiftRight) >> CapsWord ^
+  CapsWord                 >> CapsLock ^ CapsLock
+
+[modifier = "CapsWord"]
+  Minus                    >> Shift{Minus} # '_'
+  CapsWordKey              >> CapsWordKey
+  Any                      >> CapsWord Any ^
+```
