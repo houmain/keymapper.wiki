@@ -4,7 +4,7 @@ Here, you can contribute by adding your own examples, documenting unique use cas
 Please make edits yourself or suggest additions in the discussions section if you have ideas or feedback.
 
 ### Homerow Mods [(source)](https://github.com/houmain/keymapper/discussions/187#discussioncomment-12261043)
-```
+```ini
 FakeAlt = S | L
 FakeControl = D | K
 FakeShift = F | J
@@ -31,4 +31,35 @@ FakeShift{Any !Any} >> Shift{Any}
 (FakeAlt FakeControl){Any !Any} >> (Alt Control){Any}
 (FakeAlt FakeShift){Any !Any} >> (Alt Shift){Any}
 (FakeControl FakeShift){Any !Any} >> (Control Shift){Any}
+```
+
+### Text expansion
+
+Replace typed shorthand with a longer text or output from a shell command.
+
+```ini
+# Replace trigger string with the second argument
+trigger = ? "$0" >> repeat[Backspace, sub[length["$0"], 1]] $1
+
+# Send typed output
+type = $(keymapperctl --type "$0")
+
+# Format date
+format_date = $(date +"$0")
+
+[default]
+  # Timestamps
+  trigger[":time", type[format_date["%H:%M:%S"]]]
+  trigger[":dts",  type[format_date["%Y-%m-%d-%H-%M"]]]
+  trigger[":ds",   type[format_date["%Y-%m-%d"]]]
+
+  # Netmasks
+  trigger["//24", type["255.255.255.0"]]
+  trigger["//16", type["255.255.0.0"]]
+  trigger["//8", type["255.0.0.0"]]
+
+[class = /kitty|xterm|terminal/i]
+  # Hashbangs
+  trigger["#bash", type['#!/usr/bin/env bash\n\n']]
+  trigger["#zsh", type['#!/usr/bin/env zsh\n\n']]
 ```
