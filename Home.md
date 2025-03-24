@@ -77,14 +77,14 @@ format_date = $(date +"$0")
   trigger[":ds",   type[format_date["%Y-%m-%d"]]]
 
   # Netmasks
-  trigger["//24", type["255.255.255.0"]]
-  trigger["//16", type["255.255.0.0"]]
-  trigger["//8", type["255.0.0.0"]]
+  trigger["//24",  type["255.255.255.0"]]
+  trigger["//16",  type["255.255.0.0"]]
+  trigger["//8",   type["255.0.0.0"]]
 
 [class = /kitty|xterm|terminal/i]
   # Hashbangs
   trigger["#bash", type['#!/usr/bin/env bash\n\n']]
-  trigger["#zsh", type['#!/usr/bin/env zsh\n\n']]
+  trigger["#zsh",  type['#!/usr/bin/env zsh\n\n']]
 ```
 
 ### CapsWord
