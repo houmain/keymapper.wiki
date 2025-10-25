@@ -3,7 +3,7 @@ Welcome to the keymapper wiki!
 Here, you can contribute by adding your own examples, documenting unique use cases, and sharing best practices that can benefit the entire community.\
 Please make edits yourself or suggest additions in the discussions section if you have ideas or feedback.
 
-### Homerow Mods [(source)](https://github.com/houmain/keymapper/discussions/187#discussioncomment-12261043)
+### Homerow Mods ([source](https://github.com/houmain/keymapper/discussions/187#discussioncomment-12261043))
 ```ini
 FakeAlt = S | L
 FakeControl = D | K
@@ -177,4 +177,34 @@ VimKey     = V
   # Exit VimMode
   VimKey >> VimMode
   Escape >> VimMode
+```
+
+### Using CapsLock as an extension key while keeping it's original behavior ([source](https://github.com/houmain/keymapper/discussions/308))
+```ini
+ExtMode         = Virtual
+ExtBypass       = Virtual
+ExtKey          = CapsLock
+ExtHold         = $0 >> !ExtBypass $1
+ExtPrss         = $0 >> !ExtBypass $1 ^
+ExtTgle         = $0 >> !ExtBypass $1 ^ $2
+
+[default]
+# Enter ExtMode and ExtBypass states
+ExtKey >>  ExtMode  ExtBypass ^
+
+# If ExtBypass is still enabled: Release states and use the ExtKey default behavior
+ExtBypass  !ExtKey >> !ExtMode !ExtBypass ExtKey
+
+# If ExtBypass was disabled: Release states and do nothing else
+!ExtBypass !ExtKey >> !ExtMode
+
+[modifier = "ExtMode"]
+# Any key pressed below will release ExtBypass and disable the original ExtKey behavior.
+# Two virtual modifiers ensures that multiple keys can be used while ExtKey is held.
+ExtTgle[A, MediaPlayPause, MediaPlayPause]
+ExtHold[W, AudioVolumeUp]
+ExtHold[S, AudioVolumeDown]
+
+# Optional. Ignore unused combinations. Must be the last one.
+ExtPrss[Any]
 ```
