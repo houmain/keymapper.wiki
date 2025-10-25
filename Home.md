@@ -94,7 +94,7 @@ Press both shift keys to temporarily type in SCREAMING_SNAKE_CASE. Inspired by Q
 ```ini
 # See "Key group aliases" for definition of Alpha and Digit
 CapsWordKey = Alpha | Digit | Minus | Backspace
-CapsWord = Virtual50
+CapsWord = Virtual
 
 [default]
   ? (ShiftLeft ShiftRight) >> CapsWord ^
@@ -115,7 +115,7 @@ Type shifted characters by holding the key down. Inspired by QMK's [AutoShift](h
 ```ini
 Digit       = 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9
 AutoShifted = Backquote | BracketLeft | BracketRight | Comma | Equal | Minus | Period | Semicolon | Slash | Quote
-AutoShift   = Virtual51
+AutoShift   = Virtual
 
 [default]
   # AutoShift toggle
@@ -134,7 +134,7 @@ AutoShift   = Virtual51
 #### Non-modal `HJKL` as arrow keys while holding `E`.
 
 ```ini
-VimMode    = Virtual52
+VimMode    = Virtual
 VimKey     = E
 
 [default]
@@ -152,7 +152,7 @@ VimKey     = E
 Hold `V` down to enable, press `V` or `Escape` to disable.
 
 ```ini
-VimMode    = Virtual52
+VimMode    = Virtual
 VimKey     = V
 
 [default]
