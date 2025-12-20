@@ -175,8 +175,8 @@ VimKey     = V
   'ge'   >> Control{End}
 
   # Exit VimMode
-  VimKey >> VimMode
-  Escape >> VimMode
+  VimKey >> !VimMode
+  Escape >> !VimMode
 ```
 
 ### Using CapsLock as an extension key while keeping it's original behavior ([source](https://github.com/houmain/keymapper/discussions/308))
