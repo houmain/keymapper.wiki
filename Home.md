@@ -3,6 +3,8 @@ Welcome to the keymapper wiki!
 Here, you can contribute by adding your own examples, documenting unique use cases, and sharing best practices that can benefit the entire community.\
 Please make edits yourself or suggest additions in the discussions section if you have ideas or feedback.
 
+## Configurations
+
 ### Homerow Mods ([source](https://github.com/houmain/keymapper/discussions/187#discussioncomment-12261043))
 ```ini
 FakeAlt = S | L
@@ -208,3 +210,41 @@ ExtHold[S, AudioVolumeDown]
 # Optional. Ignore unused combinations. Must be the last one.
 ExtPrss[Any]
 ```
+
+## Links
+
+Recommended tools and links to use in conjunction with keymapper.
+
+#### Online tools:
+
+- [keycode.info](http://keycode.info/)
+- [Keyboard Event Viewer](https://w3c.github.io/uievents/tools/key-event-viewer.html)
+- [Keyzz - Keyboard Events Playground](https://keyevents.netlify.app/)
+- [Yet another keyboard tester](https://stendec.io/yakt/)
+- [Keyboard ghosting interactive demonstration](https://www.microsoft.com/applied-sciences/projects/anti-ghosting-demo/)
+
+#### Linux X11:
+
+- [wmctrl](https://www.freedesktop.org/wiki/Software/wmctrl/) - Tool for interacting with the X window manager.
+- [xdotool](https://github.com/jordansissel/xdotool) - Automation tool for X events.
+- [xev](https://gitlab.freedesktop.org/xorg/app/xev) - Displays details of X events.
+
+#### Linux Wayland:
+
+- [wlctrl](https://git.sr.ht/~brocellous/wlrctl) - Tool for interacting with the Wayland window manager.
+- [wayland-osd-client](https://codeberg.org/ansxor/wayland-osd) - On-Screen Display system for Wayland.
+
+#### Windows:
+
+- [AutoHotkey](https://www.autohotkey.com/) - Automation scripting language for Windows.
+- [nircmd](https://www.nirsoft.net/utils/nircmd.html) - Perform tasks without a user interface.
+- [FocusApp](https://github.com/kbilsted/FocusApp) - Launch or bring an application to the foreground.
+
+#### Other links:
+
+- [DreymaR's Big Bag Of Keyboard Tricks](https://dreymar.colemak.org)
+- [Home Row Mods](https://precondition.github.io/home-row-mods)
+- [Kanata / Similar projects](https://github.com/jtroo/kanata?tab=readme-ov-file#similar-projects)
+- [Keyboard Layout Editor](https://www.keyboard-layout-editor.com/)
+- [Keymapper configurations for disabled users](https://github.com/clackups/keymapper-configs-for-disabled)
+- [vim bindings everywhere](https://www.nik.tw/post/achieving-the-holy-grail-vim-bindings-everywhere/)
